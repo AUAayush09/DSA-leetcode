@@ -4,10 +4,10 @@ class Solution {
         Map<Integer, Integer> m = new HashMap<>();
 
         for(int i =0; i <nums.length; i++){
-            int compliment = target - nums[i];
-            int index = m.getOrDefault(compliment, -1);
-            if(index >= 0){
-                return new int[]{i, m.get(compliment)};
+            int complement = target - nums[i];
+            int index = m.getOrDefault(complement, -1);
+            if(index >= 0) {
+                return new int[]{index, i};
             }
             m.put(nums[i], i);
         }
