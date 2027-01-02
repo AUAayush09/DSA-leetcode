@@ -1,18 +1,22 @@
 class Solution {
     public int maxProfit(int[] prices) {
+        if(prices.length == 1)
+            return 0;
+        return getMaxProfit(prices, 1, prices[0], 0);
+        
+    }
 
-        int profit = 0;
-        int buy = prices[0];
-
-        for(int i = 1; i < prices.length; i++){
-            if(prices[i] < buy){
-                buy = prices[i];
-            }else{
-                if(profit < prices[i]-buy){
-                    profit = prices[i]-buy;
-                }
+    public int getMaxProfit(int[] a , int i, int buy, int maxProfit){
+        if( i == a.length){
+            return maxProfit;
+        }
+        if(buy > a[i]){
+            buy = a[i];
+        }else{
+            if(a[i]-buy > maxProfit){
+                maxProfit = a[i]-buy;
             }
         }
-        return profit;
+        return getMaxProfit(a, i+1, buy, maxProfit);
     }
 }
